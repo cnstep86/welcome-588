@@ -1,7 +1,27 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>588 — 光影之间</title><style>body{margin:0;background:#0b0b0f;color:#e8e8ec;font-family:system-ui,'PingFang SC',sans-serif}.hero{padding:72px 8vw 32px;background:radial-gradient(ellipse at 70% 20%,#2b3a67 0,#0b0b0f 65%)}h1{font-size:4.5rem;font-weight:200;margin:0;letter-spacing:.1em}.hero p{color:#9aa3b2;letter-spacing:.5em}main{max-width:720px;margin:0 auto;padding:24px}article{background:#15151d;border-radius:16px;padding:28px;margin:20px 0}article h2{margin:0 0 6px;font-weight:500}.date{color:#7ea2ff;font-size:.85rem}article .body{color:#c6ccd6;line-height:1.9;white-space:pre-wrap;margin-top:12px}footer{text-align:center;color:#5c6470;padding:32px;font-size:.85rem}#admin{display:none;background:#15151d;border-radius:16px;padding:24px;margin:20px 0}input,textarea{width:100%;box-sizing:border-box;background:#0b0b0f;border:1px solid #2b3a67;color:#e8e8ec;border-radius:8px;padding:10px;margin:6px 0}button{background:#7ea2ff;border:0;border-radius:8px;padding:10px 22px;cursor:pointer}</style></head><body><section class="hero"><h1>588</h1><p>光 影 之 间</p></section><main><div id="posts">加载中…</div><div id="admin"><h3>写文章</h3><input id="t" placeholder="标题"><textarea id="b" rows="8" placeholder="正文"></textarea><input id="k" type="password" placeholder="发布口令"><button onclick="pub()">发布</button><span id="msg"></span></div></main><footer>588.wwxx.uk · <a href="#" onclick="document.getElementById('admin').style.display='block';return false" style="color:#5c6470">写文章</a></footer><script>
-const API='https://59.kz.ci/api/blog588/posts';
-async function load(){try{const r=await fetch(API);const posts=await r.json();document.getElementById('posts').innerHTML=posts.length?posts.map(p=>'<article><h2>'+esc(p.title)+'</h2><div class="date">'+p.date+'</div><div class="body">'+esc(p.body)+'</div></article>').join(''):'<p>还没有文章。</p>';}catch(e){document.getElementById('posts').textContent='加载失败，稍后再试。';}}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-async function pub(){const k=document.getElementById('k').value;const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json','x-blog-token':k},body:JSON.stringify({title:document.getElementById('t').value,body:document.getElementById('b').value})});document.getElementById('msg').textContent=r.ok?' 已发布':' 口令不对';if(r.ok)load();}
-load();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="科技与财经指南 — 实用好懂的软件、财经与小企业经营指南。">
+  <meta name="keywords" content="软件评测, 小企业经营, 财经指南, 操作教程, 科技指南">
+  <meta name="robots" content="index,follow">
+  <meta property="og:site_name" content="科技与财经指南">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="科技与财经指南">
+  <meta property="og:description" content="实用好懂的软件、财经与小企业经营指南。">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>科技与财经指南</title>
+  <link rel="canonical" href="/">
+  <link rel="stylesheet" href="/assets/styles.css?v=6efc390c56">
+  <script>
+    document.documentElement.setAttribute('data-theme', 'light');
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <div class="toast-stack" id="toast-stack"></div>
+  <script src="/assets/vendor/qrcode.js?v=6e6189e2b1"></script>
+  <script type="module" src="/assets/app.js?v=568c5785ca"></script>
+</body>
+</html>
